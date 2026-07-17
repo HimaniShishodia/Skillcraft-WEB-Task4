@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To-Do Web App - SkillCraft Technology</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app-container">
+    <h1 class="app-title">To-Do List</h1>
+    <p class="app-subtitle"> "Plan Your Day"</p>
+
+    <!-- ===== Add Task Form ===== -->
+    <form id="taskForm" class="task-form">
+      <input type="text" id="taskInput" class="task-input" placeholder="Add a new task..." required maxlength="120" />
+
+      <div class="form-row">
+        <input type="date" id="taskDate" class="task-date" />
+        <input type="time" id="taskTime" class="task-time" />
+        <select id="taskCategory" class="task-category">
+          <option value="Personal">Personal</option>
+          <option value="Work">Work</option>
+          <option value="Study">Study</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <button type="submit" class="btn btn-add">Add Task</button>
+    </form>
+
+    <!-- ===== Filter Tabs ===== -->
+    <div class="filter-tabs">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="active">Active</button>
+      <button class="filter-btn" data-filter="completed">Completed</button>
+    </div>
+
+    <!-- ===== Task Stats ===== -->
+    <p id="taskStats" class="task-stats">0 tasks remaining</p>
+
+    <!-- ===== Task List ===== -->
+    <ul id="taskList" class="task-list"></ul>
+    <p id="emptyStateMsg" class="empty-state">No tasks yet. Add one above to get started!</p>
+
+    <!-- ===== Clear Completed ===== -->
+    <button id="clearCompletedBtn" class="btn btn-clear">Clear Completed</button>
+  </div>
+
+  <!-- ===== Edit Task Modal ===== -->
+  <div id="editModal" class="modal-overlay">
+    <div class="modal">
+      <h2 class="modal-title">Edit Task</h2>
+      <input type="text" id="editTaskInput" class="task-input" maxlength="120" />
+      <div class="form-row">
+        <input type="date" id="editTaskDate" class="task-date" />
+        <input type="time" id="editTaskTime" class="task-time" />
+        <select id="editTaskCategory" class="task-category">
+          <option value="Personal">Personal</option>
+          <option value="Work">Work</option>
+          <option value="Study">Study</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <div class="modal-actions">
+        <button id="saveEditBtn" class="btn btn-add">Save Changes</button>
+        <button id="cancelEditBtn" class="btn btn-clear">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
